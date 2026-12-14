@@ -35,7 +35,7 @@ flowchart TD
     Events --> Notify[Notification workers]
 ```
 
-Current repository: Express, MongoDB, Redis and a persistent Socket.IO server. The driver registration event currently lacks authentication. The diagram is a production target; maps, payments and event-driven components are not verified as implemented. Production would also need authorization, idempotency, observability and location privacy controls.
+Current repository: Express, MongoDB, Redis and a persistent Socket.IO server. The review branch adds authenticated driver socket registration; live integration and wider authorization remain unverified. The diagram is a production target; maps, payments and event-driven components are not verified as implemented. Production would also need authorization, idempotency, observability and location privacy controls.
 
 ## Quora — proposed target
 
