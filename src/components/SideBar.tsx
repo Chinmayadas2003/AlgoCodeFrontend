@@ -1,17 +1,23 @@
-function SideBar() {
+import { NavLink } from 'react-router-dom';
+
+function SideBar({ onNavigate }: { onNavigate: () => void }) {
     return (
-        <div className="drawer z-10">
-            <input id="my-drawer" type="checkbox" className="drawer-toggle" />
-            
-            <div className="drawer-side">
-                <label htmlFor="my-drawer" aria-label="close sidebar" className="drawer-overlay"></label>
+        <div className="drawer-side z-20">
+            <label htmlFor="my-drawer" aria-label="Close navigation menu" className="drawer-overlay"></label>
+            <nav id="app-navigation" aria-label="Main navigation">
                 <ul className="menu p-4 w-80 min-h-full bg-base-200 text-base-content">
-                {/* Sidebar content here */}
-                <li><a>Sidebar Item 1</a></li>
-                <li><a>Sidebar Item 2</a></li>
-                
+                    <li>
+                        <NavLink to="/problems/list" onClick={onNavigate}>
+                            Problem list
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink to="/problem" onClick={onNavigate}>
+                            Knight Probability
+                        </NavLink>
+                    </li>
                 </ul>
-            </div>
+            </nav>
         </div>
     );
 }
